@@ -6,7 +6,7 @@ set -e -o pipefail
 if [[ ! -e "${EP_RUN}" ]] ; then
 	log "Configuring $(basename "${0}") for first run ..."
 
-	render_template "${MINECRAFT_WEB_SHARE}/minecraft.php-fpm.conf" "/etc/php/8.1/fpm/pool.d/zz-minecraft.conf"
+	render_template "${MINECRAFT_WEB_SHARE}/minecraft.php-fpm.conf" "/etc/php/8.5/fpm/pool.d/zz-minecraft.conf"
 	install --directory --group=minecraft --mode=0700 --owner=minecraft "${MINECRAFT_LOCKS}"
 	chgrp minecraft "${MINECRAFT_CONFIG}/xuid.yml"
 	chmod 0660 "${MINECRAFT_CONFIG}/xuid.yml"
